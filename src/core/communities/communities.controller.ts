@@ -1,9 +1,9 @@
-
 import {
   BadRequestException,
   Body,
   Controller,
   Get,
+  Inject,
   Param,
   Post,
   Query,
@@ -15,8 +15,9 @@ import { Community } from './community.interface';
 @Controller('api/communities')
 export class CommunitiesController {
   constructor(
-    private readonly communitiesService: CommunitiesService,
-  ) {}
+  @Inject(CommunitiesService)
+  private readonly communitiesService: CommunitiesService,
+) {}
 
   @Get()
   findAll(@Query('search') search?: string): Community[] {
