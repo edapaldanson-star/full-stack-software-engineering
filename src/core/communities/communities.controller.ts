@@ -1,5 +1,6 @@
 
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -36,6 +37,24 @@ export class CommunitiesController {
       type: string;
     },
   ): Community {
-    return this.communitiesService.create(data);
+    if (
+      !data ||
+      typeof data.name !== 'string' ||
+      !data.name.trim() ||
+      typeof data.description !== 'string' ||
+      !data.description.trim() ||
+      typeof data.type !== 'string' ||
+      !data.type.trim()
+    ) {
+      throw new BadRequestException(
+        'name, description, and type are required',
+      );
+    }
+
+    return this.communitiesService.create({
+      name: data.name.trim(),
+      description: data.description.trim(),
+      type: data.type.trim(),
+    });
   }
 }
